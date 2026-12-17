@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>ГеоГид: Память и маршруты</title>
+  <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css' media='print' onload="this.media='all'" />
+  <link rel='stylesheet' href='styles.css' />
+  <script async src='https://telegram.org/js/telegram-web-app.js'></script>
+</head>
+<body>
+  <header class='topbar'>
+    <div class='brand'>
+      <h1>ГеоГид: Память и маршруты</h1>
+      <p class='subtitle'>Познавательная карта 12 объектов чёрного туризма: факты, хронология, мифы и наука</p>
+    </div>
+    <nav class='tabs' role='tablist'>
+      <button class='tab-btn active' data-tab='map-tab' type='button'>🗺️ Карта и досье</button>
+      <button class='tab-btn' data-tab='ethics-tab' type='button'>🧭 Кодекс, словарь и источники</button>
+    </nav>
+  </header>
+  <main class='container'>
+    <section id='map-tab' class='tab-panel active'>
+      <div class='filters'>
+        <input id='search-input' type='search' placeholder='Поиск по названию, стране или факту...' aria-label='Поиск объектов' />
+        <select id='region-filter' aria-label='Макрорегион'>
+          <option value='all'>Все макрорегионы (12)</option>
+          <option value='europe_cis'>Европа и СНГ (5)</option>
+          <option value='asia'>Азия (2)</option>
+          <option value='americas_africa_russia'>Америка, Африка и Россия (5)</option>
+        </select>
+        <select id='spectrum-filter' aria-label='Спектр Ф. Стоуна'>
+          <option value='all'>Весь спектр Ф. Стоуна</option>
+          <option value='darkest'>Самый тёмный полюс</option>
+          <option value='dark'>Тёмный полюс</option>
+          <option value='medium_dark'>Средне-тёмный спектр</option>
+          <option value='medium'>Средний спектр</option>
+          <option value='light_medium'>Светло-средний спектр</option>
+        </select>
+        <select id='collection-filter' aria-label='Тематическая подборка'>
+          <option value='all'>Все тематические подборки</option>
+        </select>
+        <button id='random-fact-btn' class='btn-fact' type='button'>🎲 Случайный факт</button>
+      </div>
+      <div id='fact-banner' class='fact-banner hidden'></div>
+      <div id='collection-banner' class='collection-banner hidden'></div>
+      <div id='offline-banner' class='offline-banner hidden'>
+        Картографический слой Leaflet недоступен (офлайн-режим или блокировка CDN). Доступна полная карточная витрина с координатами, фильтрами, фактами и экспортом .txt-памяток.
+      </div>
+      <div class='layout-grid'>
+        <div class='map-column'>
+          <div id='map' class='map-box'></div>
+          <div class='legend'>
+            <span><i class='dot darkest'></i> Самый тёмный</span>
+            <span><i class='dot dark'></i> Тёмный</span>
+            <span><i class='dot medium_dark'></i> Средне-тёмный</span>
+            <span><i class='dot medium'></i> Средний</span>
+            <span><i class='dot light_medium'></i> Светло-средний</span>
+          </div>
+          <div id='location-list' class='location-list'></div>
+        </div>
+        <aside id='passport-panel' class='passport-panel'>
+          <p class='placeholder'>Выберите объект на карте или в списке, чтобы открыть полное досье.</p>
+        </aside>
+      </div>
+    </section>
+    <section id='ethics-tab' class='tab-panel'>
+      <div class='info-grid'>
+        <div class='info-card'><h2>🧭 Этический кодекс туриста</h2><div id='ethics-list'></div></div>
+        <div class='info-card'><h2>📘 Словарь научных терминов</h2><div id='glossary-list'></div></div>
+      </div>
+      <div class='info-card sources-card'><h2>📖 Список научных источников (24)</h2><ol id='sources-list'></ol></div>
+    </section>
+  </main>
+  <script id='leaflet-script' async src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'></script>
+  <script src='data.js'></script>
+  <script src='app.js'></script>
+</body>
+</html>
